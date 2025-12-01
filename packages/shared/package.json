@@ -1,0 +1,8 @@
+{
+  "name": "@tum-campus/shared",
+  "version": "1.0.0",
+  "main": "index.js",
+  "description": "Shared types, constants, and utilities between mobile and server",
+  "private": true
+}
+

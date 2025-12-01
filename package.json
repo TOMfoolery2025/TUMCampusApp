@@ -1,0 +1,23 @@
+{
+  "name": "tum-campus-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TUM Campus Social & Support App - Monorepo",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "mobile": "npm run start --workspace=@tum-campus/mobile",
+    "server": "npm run dev --workspace=@tum-campus/server",
+    "dev": "concurrently \"npm run server\" \"npm run mobile\"",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+

@@ -1,0 +1,52 @@
+export async function loginApi(data: {
+  campusId: string;
+  password: string;
+}): Promise<AuthResponse> {
+  const res = await request<AuthResponse>('/auth/login', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+
+  localStorage.setItem('token', res.token);
+
+  return res;
+}
+
+export async function signupApi(data: {
+  campusId: string;
+  firstName: string;
+  lastName: string;
+  password: string;
+}): Promise<AuthResponse> {
+  const res = await request<AuthResponse>('/auth/signup', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+
+  // store JWT for later requests
+  localStorage.setItem('token', res.token);
+
+  return res;
+}
+
+async function login(campusId: string, password: string) {
+  const res = await fetch('http://localhost:3001/auth/login', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ campusId, password }),
+  });
+
+  if (!res.ok) {
+    // handle error, maybe show res.statusText or response json
+    throw new Error('Login failed');
+  }
+
+  const data = await res.json();
+
+  // Save token somewhere (localStorage or context)
+  localStorage.setItem('token', data.token);
+
+  return data.user;
+}
